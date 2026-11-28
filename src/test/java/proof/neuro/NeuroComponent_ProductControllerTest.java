@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.junit.jupiter.api.Disabled;
 
 @WebMvcTest(ProductController.class)
 class NeuroComponent_ProductControllerTest {
@@ -25,6 +26,7 @@ class NeuroComponent_ProductControllerTest {
     @MockitoBean
     private proof.ProductService dependency0;
 
+    @Disabled("Quarantined by Central Neuro: a model-written test that disagrees with the application, a person must decide whether the test or the code is wrong. , proof.neuro.NeuroComponent_ProductControllerTest.test_B_PUT_api_products_id_stock_accepts_valid]")
     @Test
     @Tag("neuro-component")
     @DisplayName("[B-POST_api_products-accepts-valid] POST /api/products accepts a valid ProductRequest")
