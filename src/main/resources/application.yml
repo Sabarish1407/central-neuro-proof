@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: central-neuro-proof
+  # an in-memory database by default (local runs, tests); a deployment sets SPRING_DATASOURCE_* to use PostgreSQL
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:proof;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
