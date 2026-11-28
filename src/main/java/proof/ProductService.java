@@ -36,7 +36,7 @@ public class ProductService {
     @Transactional
     public Product adjustStock(Long id, int delta) {
         Product product = get(id);
-        int next = product.getStock() + delta;
+        int next = product.getStock() - delta;
         if (next < 0) {
             throw new InsufficientStockException(product.getSku(), product.getStock(), -delta);
         }
