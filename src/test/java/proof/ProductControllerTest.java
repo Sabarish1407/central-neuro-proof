@@ -1,5 +1,6 @@
 package proof;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -24,6 +25,9 @@ class ProductControllerTest {
     @Autowired
     private MockMvc mvc;
 
+    @Autowired
+    private ObjectMapper json;
+
     @MockBean
     private ProductService service;
 
@@ -32,7 +36,7 @@ class ProductControllerTest {
         when(service.create(any())).thenReturn(new Product("SKU-1", "Pen", new BigDecimal("1.50"), 10));
 
         mvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"sku\":\"SKU-1\",\"name\":\"Pen\",\"price\":1.50,\"stock\":10}"))
+                        .content(json.writeValueAsString(new ProductRequest("SKU-1", "Pen", new BigDecimal("1.50"), 10))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.sku").value("SKU-1"));
     }

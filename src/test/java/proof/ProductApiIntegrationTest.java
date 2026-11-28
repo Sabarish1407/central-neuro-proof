@@ -32,6 +32,13 @@ class ProductApiIntegrationTest {
     }
 
     @Test
+    void aRequestWithAnUnknownFieldIsRejected() {
+        ResponseEntity<String> answer = rest.postForEntity("/api/products",
+                Map.of("sku", "IT-2", "name", "Clip", "price", 1.10, "stock", 3, "colour", "red"), String.class);
+        assertThat(answer.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+    }
+
+    @Test
     void theHealthEndpointIsUp() {
         assertThat(rest.getForObject("/actuator/health", String.class)).contains("\"status\":\"UP\"");
     }
